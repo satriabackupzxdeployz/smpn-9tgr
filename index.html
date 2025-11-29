@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mading Digital SMP 9 Tenggarong</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2c2f33;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #23272a;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header img {
+            height: 50px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .media-tabs {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .media-item {
+            background-color: #40444b;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            width: 150px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .media-item:hover {
+            transform: scale(1.05);
+        }
+
+        .media-item img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #23272a;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+
+        a:hover {
+            color: #7289da;
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #40444b;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            text-align: center;
+            color: white;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <img src="https://via.placeholder.com/50" alt="Logo">
+            <h1>SMP 9 Tenggarong</h1>
+        </div>
+        <div>
+            <p>Mading Digital</p>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="section">
+            <h2>Kegiatan Terbaru</h2>
+            <div class="media-tabs">
+                <div class="media-item" onclick="openModal('Pameran Sains', 'https://via.placeholder.com/400', 'Deskripsi tentang Pameran Sains.')">
+                    <img src="https://via.placeholder.com/150" alt="Kegiatan 1">
+                    <p>Pameran Sains</p>
+                </div>
+                <div class="media-item" onclick="openModal('Lomba Kebersihan', 'https://via.placeholder.com/400', 'Informasi tentang Lomba Kebersihan.')">
+                    <img src="https://via.placeholder.com/150" alt="Kegiatan 2">
+                    <p>Lomba Kebersihan</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Buku Digital</h2>
+            <div class="media-tabs">
+                <div class="media-item" onclick="openModal('Majapahit', 'https://via.placeholder.com/400', 'Detail buku tentang Majapahit.')">
+                    <img src="https://via.placeholder.com/150" alt="Buku 1">
+                    <p>Majapahit</p>
+                </div>
+                <div class="media-item" onclick="openModal('Sosiologi', 'https://via.placeholder.com/400', 'Informasi buku Sosiologi.')">
+                    <img src="https://via.placeholder.com/150" alt="Buku 2">
+                    <p>Sosiologi</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Media Audio</h2>
+            <div class="media-tabs">
+                <div class="media-item" onclick="openModal('Podcast Pendidikan', 'https://via.placeholder.com/400', 'Dengarkan podcast tentang pendidikan.')">
+                    <img src="https://via.placeholder.com/150" alt="Audio 1">
+                    <p>Podcast Pendidikan</p>
+                </div>
+                <div class="media-item" onclick="openModal('Ceramah Motivasi', 'https://via.placeholder.com/400', 'Ceramah motivasi untuk pelajar.')">
+                    <img src="https://via.placeholder.com/150" alt="Audio 2">
+                    <p>Ceramah Motivasi</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Video Edukasi</h2>
+            <div class="media-tabs">
+                <div class="media-item" onclick="openModal('Sejarah Nasional', 'https://via.placeholder.com/400', 'Video edukasi tentang sejarah nasional.')">
+                    <img src="https://via.placeholder.com/150" alt="Video 1">
+                    <p>Sejarah Nasional</p>
+                </div>
+                <div class="media-item" onclick="openModal('Pendidikan Karakter', 'https://via.placeholder.com/400', 'Video mengenai pendidikan karakter.')">
+                    <img src="https://via.placeholder.com/150" alt="Video 2">
+                    <p>Pendidikan Karakter</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 SMP 9 Tenggarong | Mading Digital</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title"></h2>
+            <img id="modal-image" src="" alt="Detail Image">
+            <p id="modal-description"></p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title, image, description) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-image').src = image;
+            document.getElementById('modal-description').innerText = description;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
